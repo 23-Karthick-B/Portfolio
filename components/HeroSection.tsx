@@ -24,10 +24,11 @@ export function HeroSection() {
         </motion.div>
 
         <AnimatedText
-          text="Alex Carter"
+          text="Karthick B"
           as="h1"
           delay={0.2}
-          className="text-[clamp(48px,8vw,96px)] font-bold leading-[1.05] tracking-tight gradient-text-shimmer"
+          className="text-[clamp(48px,8vw,96px)] font-bold leading-[1.05] tracking-tight"
+          // style={{ color: "#8B5E3C" }}
         />
 
         <motion.p
@@ -36,8 +37,8 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="mt-6 text-xl leading-relaxed text-[var(--muted)] max-w-[600px] mx-auto"
         >
-          Building thoughtful digital experiences with modern technologies.
-          Crafting code that feels like art.
+          Building scalable backend systems with modern technologies.
+          Passionate about solving complex engineering problems.
         </motion.p>
 
         <motion.div
@@ -48,10 +49,16 @@ export function HeroSection() {
         >
           <a
             href="#projects"
-            className="group focus-ring inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold text-[var(--bg)] transition-all duration-300 hover:shadow-glow-strong hover:scale-[1.02]"
+            className="group focus-ring inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:shadow-glow-strong hover:scale-[1.02]"
             style={{
-              background:
-                "linear-gradient(135deg, var(--accent), var(--accent2))",
+              backgroundColor: "#C68642",
+              color: "#FBF8F3"
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "#9B7355";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "#C68642";
             }}
           >
             View Projects
@@ -63,7 +70,19 @@ export function HeroSection() {
           </a>
           <a
             href="#contact"
-            className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-7 py-3.5 text-sm font-semibold text-[var(--ink)] transition-all duration-300 hover:border-[var(--accent)] hover:shadow-glow glass"
+            className="focus-ring inline-flex items-center justify-center gap-2 rounded-xl border-2 px-7 py-3.5 text-sm font-semibold transition-all duration-300 glass"
+            style={{
+              borderColor: "#C68642",
+              color: "#8B5E3C"
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = "#9B7355";
+              e.currentTarget.style.color = "#9B7355";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = "#C68642";
+              e.currentTarget.style.color = "#8B5E3C";
+            }}
           >
             Contact Me <Mail size={16} aria-hidden="true" />
           </a>
@@ -91,7 +110,8 @@ export function HeroSection() {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="w-1 h-1.5 rounded-full bg-[var(--accent)]"
+              className="w-1 h-1.5 rounded-full"
+              style={{ backgroundColor: "#C68642" }}
             />
           </motion.div>
         </motion.div>

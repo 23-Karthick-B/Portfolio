@@ -51,9 +51,9 @@ export function ParticleBackground() {
     const colors = new Float32Array(count * 3);
 
     const palette = [
-      new THREE.Color("#C17839"), // Terracotta
-      new THREE.Color("#D4983C"), // Amber gold
-      new THREE.Color("#A85D34"), // Burnt sienna
+      new THREE.Color("#C68642"), // Terracotta
+      new THREE.Color("#B8734F"), // Amber gold
+      new THREE.Color("#9B7355"), // Burnt sienna
       new THREE.Color("#8A7E6E"), // Warm taupe
       new THREE.Color("#7A9E8A"), // Sage green
     ];

@@ -12,9 +12,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Carter | Full Stack Developer",
+  title: "Karthick B",
   description:
-    "A warm, creative portfolio for Alex Carter, full stack developer.",
+    "A warm, creative portfolio for Karthick B, full stack developer.",
 };
 
 export default function RootLayout({

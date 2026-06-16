@@ -12,6 +12,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: "About", href: "#about", id: "about" },
   { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Education", href: "#education", id: "education" },
   { label: "Projects", href: "#projects", id: "projects" },
   { label: "Experience", href: "#experience", id: "experience" },
   { label: "Contact", href: "#contact", id: "contact" },
@@ -29,22 +30,40 @@ export function Navigation() {
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(visible.target.id);
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.4, 0.7] },
-    );
+    // Add a small delay to ensure all DOM elements are fully mounted
+    const timeoutId = setTimeout(() => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible?.target.id) {
+            setActive(visible.target.id);
+          }
+        },
+        { 
+          rootMargin: "-20% 0px -60% 0px",
+          threshold: [0],
+        },
+      );
 
-    navItems.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
+      const observedElements: Element[] = [];
+      
+      navItems.forEach((item) => {
+        const el = document.getElementById(item.id);
+        if (el) {
+          observer.observe(el);
+          observedElements.push(el);
+        }
+      });
 
-    return () => observer.disconnect();
+      return () => {
+        observedElements.forEach((el) => observer.unobserve(el));
+        observer.disconnect();
+      };
+    }, 100);
+
+    return () => clearTimeout(timeoutId);
   }, []);
 
   return (
@@ -66,7 +85,7 @@ export function Navigation() {
           href="#top"
           className="focus-ring rounded-sm text-sm font-bold tracking-[0.06em] gradient-text"
         >
-          Alex Carter
+          Karthick B
         </a>
         <div className="hidden items-center gap-1 sm:flex">
           {navItems.map((item) => (

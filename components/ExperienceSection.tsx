@@ -12,24 +12,25 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
-    role: "Software Engineer Intern",
-    company: "TechNova Labs",
-    duration: "May 2024 - August 2024",
+    role: "Backend Developer Intern",
+    company: "Saksoft Limited",
+    duration: "April 2026 - June 2026",
     dateTime: "2024-05/2024-08",
     details: [
-      "Built reusable React component library.",
-      "Improved REST API response time by 30%.",
-      "Collaborated daily with design team in Figma.",
+      "Developed an Employee Management System using Spring Boot, REST APIs, and MySQL.",
+      "Implemented role-based authentication supporting Admin and Employee access.",
+      "Built profile management and payslip download features with complete CRUD operations.",
     ],
   },
   {
-    role: "Freelance Developer",
-    duration: "2023 - Present",
+    role: "Frontend Developer Intern",
+    company: "Edunet Foundations",
+    duration: "August 2025 - September 2025",
     dateTime: "2023",
     details: [
-      "Delivered 6+ client web projects.",
-      "Built responsive interfaces from Figma designs.",
-      "Managed client communication and iterative feedback cycles.",
+      "Built a responsive e-commerce platform for browsing and purchasing tech products.",
+      "Implemented dynamic filtering and interactive UI using React and JavaScript.",
+      "Designed a clean user experience with Tailwind CSS and modern frontend practices.",
     ],
   },
 ];
@@ -90,7 +91,7 @@ export function ExperienceSection() {
                   <span className="relative h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-glow" />
                 </span>
 
-                <div className="glass rounded-2xl p-5 transition-all duration-500 hover:border-[rgba(193,120,57,0.2)] hover:shadow-glow">
+                <div className="glass rounded-2xl p-5 transition-all duration-500 hover:border-[rgba(198,134,66,0.2)] hover:shadow-glow">
                   <time className="eyebrow" dateTime={exp.dateTime}>
                     {exp.duration}
                   </time>

@@ -41,10 +41,10 @@ export function GlowCard({ children, className = "", delay = 0 }: GlowCardProps)
         delay,
         ease: [0.25, 0.4, 0.25, 1] as const,
       }}
-      className={`group relative rounded-2xl border border-[var(--line)] overflow-hidden transition-all duration-500 hover:border-[rgba(193,120,57,0.25)] hover:shadow-glow ${className}`}
+      className={`group relative rounded-2xl border border-[var(--line)] overflow-hidden transition-all duration-500 hover:border-[rgba(198,134,66,0.25)] hover:shadow-glow ${className}`}
       style={{
         background: isHovered
-          ? `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(193,120,57,0.06), transparent 40%), var(--surface)`
+          ? `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(198,134,66,0.06), transparent 40%), var(--surface)`
           : "var(--surface)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",

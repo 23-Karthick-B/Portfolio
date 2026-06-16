@@ -8,16 +8,21 @@ type SkillGroup = {
 };
 
 const skillGroups: SkillGroup[] = [
-  {
+
+  { category: "Backend", skills: ["Java","Spring Boot","Node.js", "Express js"] },
+  { category: "Database", skills: ["MySQL", "MongoDB", "PostgreSQL"] },
+  { category: "Cloud & DevOps", skills: ["Docker", "AWS"] },
+    {
     category: "Frontend",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    skills: ["JavaScript","React", "HTML"],
   },
-  { category: "Backend", skills: ["Node.js", "Express", "Python"] },
-  { category: "Database", skills: ["PostgreSQL", "MongoDB", "Redis"] },
-  { category: "Cloud & DevOps", skills: ["Docker", "AWS", "Vercel"] },
   {
-    category: "AI & Tools",
-    skills: ["OpenAI APIs", "LangChain", "Git", "GitHub"],
+    category: "Tools",
+    skills: ["OpenAI APIs", "DBeaver", "Git", "Postman","Redis","Jira"],
+  },
+    {
+    category: "Programming Languages",
+    skills: ["Java", "Python", "C"],
   },
 ];
 
@@ -59,7 +64,7 @@ export function SkillsSection() {
               delay: index * 0.08,
               ease: [0.25, 0.4, 0.25, 1] as const,
             }}
-            className="group glass rounded-2xl p-5 transition-all duration-500 hover:border-[rgba(193,120,57,0.2)] hover:shadow-glow"
+            className="group glass rounded-2xl p-5 transition-all duration-500 hover:border-[rgba(198,134,66,0.2)] hover:shadow-glow"
           >
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
               {group.category}
@@ -79,7 +84,7 @@ export function SkillsSection() {
                     duration: 0.3,
                     delay: index * 0.08 + si * 0.05,
                   }}
-                  className="rounded-lg border border-[var(--line)] bg-[rgba(193,120,57,0.05)] px-3 py-1.5 text-sm text-[var(--ink)] transition-all duration-300 hover:border-[var(--accent)] hover:bg-[rgba(193,120,57,0.1)] hover:shadow-glow cursor-default"
+                  className="rounded-lg border border-[var(--line)] bg-[rgba(198,134,66,0.05)] px-3 py-1.5 text-sm text-[var(--ink)] transition-all duration-300 hover:border-[var(--accent)] hover:bg-[rgba(198,134,66,0.1)] hover:shadow-glow cursor-default"
                 >
                   {skill}
                 </motion.span>

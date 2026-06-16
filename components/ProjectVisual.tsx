@@ -2,16 +2,18 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Check, Cpu, TrendingUp, Search } from "lucide-react";
+import { Check, Cpu, TrendingUp, Search, Server, Users, ShoppingCart, Box } from "lucide-react";
 
 interface ProjectVisualProps {
   title: string;
 }
 
 export function ProjectVisual({ title }: ProjectVisualProps) {
-  const isAI = title.toLowerCase().includes("resume");
-  const isDevOps = title.toLowerCase().includes("devops");
-  const isFinance = title.toLowerCase().includes("finance");
+  const t = title.toLowerCase();
+  const isDistributed = t.includes("distributed") || t.includes("execution") || t.includes("code execution");
+  const isCookingAI = t.includes("cooking") || t.includes("ai cooking") || t.includes("cooking assistant");
+  const isEmployee = t.includes("employee") || t.includes("employee management");
+  const isEcommerce = t.includes("ecommerce") || t.includes("e-commerce") || t.includes("e commerce") || t.includes("e commerce backend");
 
   const [isHovered, setIsHovered] = useState(false);
 
@@ -23,11 +25,177 @@ export function ProjectVisual({ title }: ProjectVisualProps) {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Subtle grid */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,rgba(193,120,57,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(193,120,57,0.12)_1px,transparent_1px)] bg-[size:20px_20px]" />
+      <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,rgba(198,134,66,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(198,134,66,0.12)_1px,transparent_1px)] bg-[size:20px_20px]" />
 
-      {isAI && <AIAnalyzerVisual isHovered={isHovered} />}
-      {isDevOps && <DevOpsMonitorVisual isHovered={isHovered} />}
-      {isFinance && <FinanceTrackerVisual isHovered={isHovered} />}
+      {isDistributed && <DistributedExecutionVisual isHovered={isHovered} />}
+      {isCookingAI && <AICookingVisual isHovered={isHovered} />}
+      {isEmployee && <EmployeeManagementVisual isHovered={isHovered} />}
+      {isEcommerce && <EcommerceBackendVisual isHovered={isHovered} />}
+    </div>
+  );
+}
+
+function DistributedExecutionVisual({ isHovered }: { isHovered: boolean }) {
+  const [logs, setLogs] = useState<string[]>([]);
+  const [isRunning, setIsRunning] = useState(false);
+
+  useEffect(() => {
+    let id: any;
+    if (isRunning) {
+      const pool = [
+        "Pulling image...",
+        "Spawning container...",
+        "Uploading code...",
+        "Executing test.sh",
+        "Result: OK",
+      ];
+      let i = 0;
+      id = setInterval(() => {
+        setLogs((prev) => {
+          const next = [...prev, pool[i % pool.length]];
+          return next.slice(-5);
+        });
+        i += 1;
+      }, 700);
+    }
+    return () => clearInterval(id);
+  }, [isRunning]);
+
+  return (
+    <div className="relative w-full h-full flex items-center justify-center p-4">
+      <div className="w-[320px] h-[160px] rounded-xl border border-[var(--line)] p-2 shadow-quiet bg-gradient-to-b from-[rgba(255,255,255,0.02)] to-transparent overflow-hidden">
+        <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--line)] bg-[rgba(0,0,0,0.01)]">
+          <div className="flex items-center gap-3">
+            <Server size={14} className="text-[var(--accent)]" />
+            <div>
+              <div className="text-[12px] font-semibold text-[var(--ink)]">run-job.sh</div>
+              <div className="text-[9px] text-[var(--muted)]">Distributed Executor</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setIsRunning((r) => !r)}
+              className={`px-2 py-1 rounded-md text-[11px] font-medium focus-ring flex items-center gap-2 ${isRunning ? 'bg-[var(--accent)] text-[var(--bg)]' : 'bg-[rgba(198,134,66,0.06)] text-[var(--accent)]'}`}
+            >
+              {isRunning ? 'Stop' : 'Run'}
+            </button>
+          </div>
+        </div>
+
+        <div className="p-3 grid grid-cols-2 gap-3">
+          <div className="col-span-1 bg-[var(--bg)]/60 rounded-md p-2 border border-[var(--line)] h-[80px] overflow-hidden">
+            <div className="text-[10px] font-mono text-[var(--muted)] mb-1">// example task</div>
+            <pre className="text-[11px] font-mono text-[var(--ink)] leading-[1.2] max-h-[64px] overflow-hidden">
+{`for i in range(0,10):
+  build(image)
+  run_in_container()
+  collect_output()`}
+            </pre>
+          </div>
+
+          <div className="col-span-1 bg-[#050406] rounded-md p-2 border border-white/5 h-[80px] text-[11px] text-[var(--bg)] font-mono overflow-hidden">
+            <div className="h-[56px] overflow-y-auto">
+              {logs.length === 0 ? (
+                <div className="text-[10px] text-white/40">Terminal idle — click Run</div>
+              ) : (
+                logs.map((l, i) => (
+                  <div key={i} className="truncate">&gt; {l}</div>
+                ))
+              )}
+            </div>
+            <div className="mt-1 text-[9px] text-white/40 flex items-center justify-between">
+              <span>{isRunning ? 'Running' : 'Idle'}</span>
+              <span>{logs.length ? `${logs.length} lines` : ''}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <motion.div
+        animate={{ scale: isHovered ? [1, 1.03, 1] : 1 }}
+        transition={{ duration: 0.9 }}
+        className="absolute right-4 bottom-4 text-[9px] font-bold text-[var(--bg)] rounded-full px-2 py-0.5"
+        style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent2))' }}
+      >
+        <span className="flex items-center gap-2"><Box size={12} /> Executor</span>
+      </motion.div>
+    </div>
+  );
+}
+  function AICookingVisual({ isHovered }: { isHovered: boolean }) {
+    return (
+      <div className="relative w-full h-full flex items-center justify-center p-4">
+      <div className="w-[200px] h-[112px] rounded-lg border border-[var(--line)] p-3 flex flex-col justify-between shadow-quiet bg-[rgba(255,250,240,0.03)]">
+        <div className="flex items-center justify-between">
+          <div className="text-[10px] font-semibold text-[var(--ink)]">AI Recipe</div>
+          <div className="text-[8px] text-[var(--muted)]">OpenAI</div>
+        </div>
+
+        <div className="mt-2">
+          <div className="h-3 w-28 rounded bg-[var(--line)] mb-2" />
+          <div className="h-2 w-20 rounded bg-[rgba(198,134,66,0.06)]" />
+        </div>
+
+        <div className="flex items-center justify-between mt-3 text-[9px] text-[var(--muted)]">
+          <span className="flex items-center gap-1 text-[var(--accent)]"><Check size={10} /> Suggest</span>
+          <span className="text-[var(--accent2)] font-bold">Ready</span>
+        </div>
+      </div>
+      <motion.div
+        animate={{ rotate: isHovered ? [0, 6, -6, 0] : 0 }}
+        transition={{ duration: 2.2, repeat: Infinity }}
+        className="absolute left-4 top-4 text-[var(--accent)] text-[9px] font-bold"
+      >
+        <Search size={10} /> Ingredients
+      </motion.div>
+    </div>
+  );
+}
+
+function EmployeeManagementVisual({ isHovered }: { isHovered: boolean }) {
+  const [pulse, setPulse] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setPulse((p) => (p + 1) % 3), isHovered ? 900 : 2200);
+    return () => clearInterval(id);
+  }, [isHovered]);
+
+  return (
+    <div className="relative w-full h-full flex items-center justify-center p-4">
+      <div className="w-[220px] h-[120px] rounded-lg border border-[var(--line)] p-3 flex flex-col justify-between shadow-quiet bg-[rgba(240,240,240,0.02)]">
+        <div className="flex items-center gap-2">
+          <Users size={14} className="text-[var(--accent)]" />
+          <div className="text-[10px] font-semibold text-[var(--ink)]">HR Dashboard</div>
+        </div>
+
+        <div className="flex items-center gap-2 mt-2">
+          <div className={`h-3 w-12 rounded ${pulse === 0 ? "bg-[var(--accent)]" : "bg-[var(--line)]"}`} />
+          <div className={`h-3 w-12 rounded ${pulse === 1 ? "bg-[var(--accent)]" : "bg-[var(--line)]"}`} />
+          <div className={`h-3 w-12 rounded ${pulse === 2 ? "bg-[var(--accent)]" : "bg-[var(--line)]"}`} />
+        </div>
+
+        <div className="flex items-center justify-between mt-3 text-[9px] text-[var(--muted)]">
+          <span>Active</span>
+          <span className="text-[var(--accent)] font-bold">24 users</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EcommerceBackendVisual({ isHovered }: { isHovered: boolean }) {
+  return (
+    <div className="relative w-full h-full flex items-center justify-center p-4">
+      <div className="w-[200px] h-[110px] rounded-lg border border-[var(--line)] p-3 flex items-center gap-3 shadow-quiet bg-[rgba(255,255,250,0.02)]">
+        <ShoppingCart size={20} className="text-[var(--accent)]" />
+        <div className="flex-1">
+          <div className="h-3 w-32 rounded bg-[var(--line)] mb-2" />
+          <div className="h-2 w-20 rounded bg-[rgba(198,134,66,0.06)]" />
+          <div className="flex items-center justify-between mt-3 text-[9px] text-[var(--muted)]">
+            <span>Orders</span>
+            <span className="text-[var(--accent2)] font-bold">320</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -63,14 +231,14 @@ function AIAnalyzerVisual({ isHovered }: { isHovered: boolean }) {
         />
 
         <div className="space-y-1.5">
-          <div className="h-2 w-12 rounded" style={{ background: "rgba(193,120,57,0.3)" }} />
+          <div className="h-2 w-12 rounded" style={{ background: "rgba(198,134,66,0.3)" }} />
           <div className="h-1.5 w-full rounded bg-[var(--line)]" />
           <div className="h-1.5 w-5/6 rounded bg-[var(--line)]" />
 
           <div className="flex gap-1 pt-1.5 flex-wrap">
-            <span className={`h-2.5 w-8 rounded transition-colors duration-500 ${scanState >= 1 ? "border border-[var(--accent)]" : ""}`} style={{ background: scanState >= 1 ? "rgba(193,120,57,0.12)" : "rgba(0,0,0,0.03)" }} />
-            <span className={`h-2.5 w-10 rounded transition-colors duration-500 ${scanState >= 2 ? "border border-[var(--accent)]" : ""}`} style={{ background: scanState >= 2 ? "rgba(193,120,57,0.12)" : "rgba(0,0,0,0.03)" }} />
-            <span className={`h-2.5 w-6 rounded transition-colors duration-500 ${scanState >= 3 ? "border border-[var(--accent)]" : ""}`} style={{ background: scanState >= 3 ? "rgba(193,120,57,0.12)" : "rgba(0,0,0,0.03)" }} />
+            <span className={`h-2.5 w-8 rounded transition-colors duration-500 ${scanState >= 1 ? "border border-[var(--accent)]" : ""}`} style={{ background: scanState >= 1 ? "rgba(198,134,66,0.12)" : "rgba(0,0,0,0.03)" }} />
+            <span className={`h-2.5 w-10 rounded transition-colors duration-500 ${scanState >= 2 ? "border border-[var(--accent)]" : ""}`} style={{ background: scanState >= 2 ? "rgba(198,134,66,0.12)" : "rgba(0,0,0,0.03)" }} />
+            <span className={`h-2.5 w-6 rounded transition-colors duration-500 ${scanState >= 3 ? "border border-[var(--accent)]" : ""}`} style={{ background: scanState >= 3 ? "rgba(198,134,66,0.12)" : "rgba(0,0,0,0.03)" }} />
           </div>
         </div>
 
@@ -89,7 +257,7 @@ function AIAnalyzerVisual({ isHovered }: { isHovered: boolean }) {
       <motion.div
         animate={{ y: isHovered ? -5 : 0 }}
         className="absolute right-4 top-4 border border-[var(--line)] rounded px-1.5 py-0.5 text-[8px] font-medium text-[var(--accent)] flex items-center gap-1 shadow-quiet"
-        style={{ background: "rgba(193,120,57,0.08)" }}
+        style={{ background: "rgba(198,134,66,0.08)" }}
       >
         <Check size={8} /> Optimized
       </motion.div>
@@ -97,7 +265,7 @@ function AIAnalyzerVisual({ isHovered }: { isHovered: boolean }) {
       <motion.div
         animate={{ y: isHovered ? 5 : 0 }}
         className="absolute left-4 bottom-4 border border-[var(--accent)] rounded px-1.5 py-0.5 text-[8px] font-medium text-[var(--accent)] flex items-center gap-1 shadow-quiet"
-        style={{ background: "rgba(193,120,57,0.1)" }}
+        style={{ background: "rgba(198,134,66,0.1)" }}
       >
         <Search size={8} /> Matched
       </motion.div>

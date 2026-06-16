@@ -7,14 +7,14 @@
   --bg-secondary: #F3EEE6;
   --surface: rgba(255, 255, 255, 0.65);
   --surface-hover: rgba(255, 255, 255, 0.85);
-  --ink: #2C2417;
-  --muted: #8A7E6E;
-  --accent: #C17839;
-  --accent2: #D4983C;
-  --accent3: #A85D34;
-  --line: rgba(44, 36, 23, 0.09);
-  --tint: rgba(193, 120, 57, 0.06);
-  --glow: rgba(193, 120, 57, 0.12);
+  --ink: #8B5E3C;
+  --muted: #7A6A5A;
+  --accent: #C68642;
+  --accent2: #9B7355;
+  --accent3: #B8734F;
+  --line: rgba(62, 50, 44, 0.08);
+  --tint: rgba(198, 134, 66, 0.06);
+  --glow: rgba(198, 134, 66, 0.12);
 }
 
 html {
@@ -27,7 +27,7 @@ body {
 }
 
 ::selection {
-  background: rgba(193, 120, 57, 0.2);
+  background: rgba(198, 134, 66, 0.2);
   color: var(--ink);
 }
 
@@ -39,11 +39,11 @@ body {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(193, 120, 57, 0.3);
+  background: rgba(198, 134, 66, 0.3);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(193, 120, 57, 0.5);
+  background: rgba(198, 134, 66, 0.5);
 }
 
 /* Reduced Motion */
@@ -121,14 +121,14 @@ body {
   background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(44, 36, 23, 0.08);
+  border: 1px solid rgba(62, 50, 44, 0.08);
 }
 
 .glass-strong {
   background: rgba(251, 248, 243, 0.88);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
-  border: 1px solid rgba(44, 36, 23, 0.1);
+  border: 1px solid rgba(62, 50, 44, 0.1);
 }
 
 /* ─── Component Utilities ─── */

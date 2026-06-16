@@ -50,7 +50,7 @@ export function CustomCursor() {
         className="fixed top-0 left-0 z-[9998] pointer-events-none w-[400px] h-[400px] rounded-full hidden md:block"
         style={{
           background:
-            "radial-gradient(circle, rgba(193,120,57,0.05) 0%, rgba(193,120,57,0.02) 30%, transparent 60%)",
+            "radial-gradient(circle, rgba(198,134,66,0.05) 0%, rgba(198,134,66,0.02) 30%, transparent 60%)",
         }}
       />
     </>

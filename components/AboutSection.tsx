@@ -32,49 +32,20 @@ export function AboutSection() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mt-6 space-y-5 text-base leading-[1.8] text-[var(--muted)]"
         >
-          <p>
-            Hello, I&apos;m Alex Carter &mdash; a software engineer who enjoys
-            turning complex problems into simple, elegant products. I care
-            deeply about code quality, design consistency, and building things
-            that actually work.
-          </p>
-          <p>
-            I&apos;ve worked across frontend systems, backend APIs, cloud
-            infrastructure, and AI integrations. I&apos;m always looking for
-            ways to make things faster, cleaner, and more maintainable.
-          </p>
+        <p>
+          Hi, I'm Karthick — a backend developer specializing in Java and Node.js,
+          with a strong focus on building scalable, reliable, and high performance
+          applications. I enjoy solving complex problems and turning ideas into
+          efficient, maintainable systems.
+        </p>
+
+        <p>
+          Alongside backend development, I have experience with DevOps practices and
+          cloud infrastructure, and I'm comfortable working across the stack when
+          needed. I believe in writing clean code, designing robust architectures, and
+          building products that deliver real value.
+        </p>
         </motion.div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-[1.4fr_1fr]">
-          <GlowCard delay={0.25} className="p-5">
-            <div className="flex items-center gap-2 mb-3">
-              <GraduationCap
-                size={16}
-                className="text-[var(--accent)]"
-              />
-              <p className="eyebrow">Education</p>
-            </div>
-            <p className="text-base font-medium text-[var(--ink)]">
-              University of California
-            </p>
-            <p className="mt-1 text-sm leading-[1.7] text-[var(--muted)]">
-              B.S. Computer Science · 2020&ndash;2024
-            </p>
-          </GlowCard>
-
-          <GlowCard delay={0.35} className="p-5 flex items-center">
-            <div className="flex items-center gap-3">
-              <MapPin
-                size={18}
-                className="text-[var(--accent)]"
-                aria-hidden="true"
-              />
-              <span className="text-sm leading-[1.7] text-[var(--muted)]">
-                San Francisco, USA
-              </span>
-            </div>
-          </GlowCard>
-        </div>
       </div>
     </section>
   );
