@@ -17,7 +17,7 @@ const projects: Project[] = [
   {
     title: "Distributed Code Execution Platform",
     description:
-      "Designed and developed a distributed system for remote code execution with container isolation using Docker. Built REST APIs, Google OAuth authentication, asynchronous task scheduling and execution history management using Redis and MySQL.",
+      "Built a distributed online code execution platform using Java and Spring Boot, enabling users to submit and execute code remotely inside isolated Docker containers for secure and independent execution. Implemented an asynchronous job processing and scheduling architecture with multi-worker execution, enabling parallel task handling, execution queue management, and improved scalability for real-time processing.",
     stack: ["Java", "Spring Boot", "Docker", "MySQL", "Redis"],
     github:
       "https://github.com/23-Karthick-B/Distributed-Code-Execution-Platform",
@@ -25,7 +25,7 @@ const projects: Project[] = [
   {
     title: "AI Cooking Assistant",
     description:
-      "Developed a Spring Boot backend that leverages OpenAI to generate recipe recommendations from user-provided ingredients. Implemented REST APIs and optimized prompts for accurate and relevant cooking suggestions.",
+      "Designed and developed a Spring Boot backend with RESTful APIs for ingredient-based dish recommendation.Architected a scalable backend using layered architecture and designed logic to optimize AI generated cooking results.Integrated the OpenAI API with structured prompt templates and response validation to generate accurate, context aware recipes based on available ingredients and user preferences.",
     stack: ["Java", "Spring Boot", "OpenAI"],
     github: "https://github.com/23-Karthick-B/AICookingAssistant",
     demo: "https://ai-cooking-assistant-ashy.vercel.app/",
