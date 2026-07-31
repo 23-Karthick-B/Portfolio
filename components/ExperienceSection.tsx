@@ -11,6 +11,18 @@ type Experience = {
 };
 
 const experiences: Experience[] = [
+  
+  {
+    role: "Frontend Developer Intern",
+    company: "Edunet Foundations",
+    duration: "August 2025 - September 2025",
+    dateTime: "2023",
+    details: [
+      "Built a responsive e commerce platform for browsing and purchasing tech products.",
+      "Implemented dynamic filtering and interactive UI using React and JavaScript.",
+      "Designed a clean user experience with Tailwind CSS and modern frontend practices.",
+    ],
+  },
   {
     role: "Backend Developer Intern",
     company: "Saksoft Limited",
@@ -18,21 +30,10 @@ const experiences: Experience[] = [
     dateTime: "2024-05/2024-08",
     details: [
       "Developed an Employee Management System using Spring Boot, REST APIs, and MySQL.",
-      "Implemented role-based authentication supporting Admin and Employee access.",
-      "Built profile management and payslip download features with complete CRUD operations.",
+      "Implemented role based authentication supporting Admin and Employee access.",
+      "Built profile management, leave application feature and payslip download features with complete CRUD operations.",
     ],
-  },
-  {
-    role: "Frontend Developer Intern",
-    company: "Edunet Foundations",
-    duration: "August 2025 - September 2025",
-    dateTime: "2023",
-    details: [
-      "Built a responsive e-commerce platform for browsing and purchasing tech products.",
-      "Implemented dynamic filtering and interactive UI using React and JavaScript.",
-      "Designed a clean user experience with Tailwind CSS and modern frontend practices.",
-    ],
-  },
+  }
 ];
 
 export function ExperienceSection() {
